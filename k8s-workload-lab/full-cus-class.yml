@@ -1,0 +1,27 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: adv-class
+  annotations:
+      storageclass.kubernetes.io/is-default-class: "false"
+      description: "Chumma chumma"
+  labels:
+      adv: adv
+
+provisioner: hostpath.csi.k8s.io
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+parameters:
+  csi.storage.k8s.io/fstyo: ext4
+
+
+mountOptions:
+  - rw
+  - notime
+
+allowedTopologies:
+  - matchLabelExpressions:
+      - key: kubernetes.io/hostname
+        values:
+          - minikube
