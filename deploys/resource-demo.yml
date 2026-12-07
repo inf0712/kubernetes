@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: resource-demo
+  namespace: development
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app : resource-demo
+
+
+  template:
+    metadata:
+      labels:
+        app: resource-demo
+
+    spec:
+      containers:
+         - name: ngin-con
+           image: nginx:alpine
+
+           resources:
+             requests:
+               cpu: "100m"
+               memory: "128Mi"
+
+             limits:
+               cpu: "500m"
+               memory: "256Mi"
+
