@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: dev-box
-          image: nginx:alpine
+          image: mysql:8.0
           ports:
           - containerPort: 80
 
@@ -31,3 +31,11 @@ spec:
             limits:
               cpu: "500m"
               memory: "128Mi"
+          
+          envFrom:
+            - configMapRef:
+                name: back-conf
+            - secretRef:
+                name: back-secrets
+
+
