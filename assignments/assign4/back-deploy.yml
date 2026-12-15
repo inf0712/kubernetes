@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+  namespace: ecommerce
+
+spec:
+  replicas: 3
+  
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    spec:
+      containers:
+        - name: back-box
+          image: nginx:alpine
+
+          envFrom:
+            - secretRef:
+                name: db-secret
