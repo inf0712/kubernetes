@@ -1,0 +1,119 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: #eeeeee;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 10%;
+    border-bottom: 1px solid #292929;
+}
+
+nav h2 span {
+    color: #a3e635;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    color: #cccccc;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #a3e635;
+}
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 10%;
+}
+
+.tag {
+    color: #a3e635;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 70px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #a3e635;
+}
+
+.hero p {
+    color: #aaaaaa;
+    max-width: 600px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    width: fit-content;
+    padding: 12px 25px;
+    background: #a3e635;
+    color: #101010;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+section:not(.hero) {
+    padding: 70px 10%;
+    border-top: 1px solid #292929;
+}
+
+section h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+section p {
+    color: #aaaaaa;
+    max-width: 700px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skills div {
+    padding: 15px 25px;
+    background: #1c1c1c;
+    border: 1px solid #333333;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #292929;
+    color: #777777;
+}
